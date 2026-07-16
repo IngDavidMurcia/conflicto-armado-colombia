@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Analítico y Metodología - Conflicto Armado</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .prose-custom p { margin-bottom: 1.25rem; color: #cbd5e1; line-height: 1.75; }
+        .prose-custom h2 { color: #f8fafc; font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 1px solid #1e293b; padding-bottom: 0.5rem; }
+        .prose-custom h3 { color: #e2e8f0; font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+        .prose-custom ul, .prose-custom ol { margin-bottom: 1.25rem; padding-left: 1.5rem; color: #cbd5e1; }
+        .prose-custom li { margin-bottom: 0.5rem; }
+        .prose-custom a { color: #818cf8; text-decoration: none; }
+        .prose-custom a:hover { text-decoration: underline; color: #a5b4fc; }
+        .prose-custom strong { color: #f8fafc; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-950/50 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-2 text-slate-400 hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="text-sm font-medium">Volver al Dashboard Analítico</span>
+            </a>
+            <span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs px-3 py-1.5 rounded-full font-semibold tracking-wide">
+                DOCUMENTO TÉCNICO E INVESTIGATIVO
+            </span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <div class="mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">Análisis de Datos: Muertes en el Conflicto Armado (1982 - 2026)</h1>
+            <p class="text-lg text-slate-400 leading-relaxed">
+                Al analizar las bases de datos históricas consolidadas, emergen patrones sumamente claros que conectan la estadística descriptiva con el contexto sociopolítico de Colombia. El presente documento detalla las conclusiones primordiales, la metodología analítica, las herramientas tecnológicas recomendadas y la justificación de las fuentes utilizadas para garantizar la rigurosidad científica de los datos.
+            </p>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 md:p-10 shadow-2xl prose-custom">
+            
+            <h2>1. Conclusiones y Hallazgos Estadísticos</h2>
+            
+            <h3>La Desproporción del Daño (El Dato Constante)</h3>
+            <p>A nivel macro, el hallazgo estadístico más impactante es la proporción histórica entre víctimas civiles y combatientes. Según los datos consolidados, <strong>aproximadamente el 81,5% de las víctimas mortales han sido civiles</strong>, frente a un 18,5% de combatientes (fuerza pública y grupos guerrilleros/paramilitares). Esto demuestra, desde la analítica pura, que el conflicto no se comportó como una guerra simétrica entre ejércitos, sino como una violencia ejercida y sostenida mayoritariamente contra la población no armada.</p>
+
+            <h3>Análisis de Datos Atípicos: Las "Crestas" (Picos Históricos)</h3>
+            <p><strong>Periodo 1998 - 2002 (Gobierno Pastrana):</strong> En el modelado de series de tiempo, este cuatrienio representa la cresta más aguda en homicidios y masacres. El contexto o variable explicativa recae en el fracaso de los diálogos de paz en El Caguán y la consecuente expansión territorial de los grupos paramilitares (AUC).</p>
+            <p><strong>Periodo 2002 - 2010 (Gobierno Uribe):</strong> Aunque se mantuvo una varianza alta debido al recrudecimiento de las ofensivas militares bajo la política de Seguridad Democrática, la tasa de homicidios generales (población civil) comenzó a descender en la segunda mitad del periodo, pero se registró un alza drástica en la tasa de bajas en combate (fuerza militar).</p>
+
+            <h3>Análisis de Datos Atípicos: Los "Valles" (Bajadas Súbitas)</h3>
+            <p><strong>Periodo 2010 - 2018 (Gobierno Santos):</strong> Se observa el valle más profundo y sostenido en las estadísticas de fatalidades de las últimas cuatro décadas. La causalidad histórica se fundamenta en la fase secreta inicial y la posterior firma del Acuerdo de Paz de La Habana con las FARC-EP, generando un desplome estadístico comprobable y significativo tanto en muertes civiles como militares.</p>
+
+            <h3>El Reto del "Sesgo" y la Limpieza de Datos</h3>
+            <p>Como pedagogía vital en ciencia de datos, es imperativo abordar el problema de las ejecuciones extrajudiciales (conocidas como falsos positivos). Durante la década de los 2000, los registros oficiales del Estado clasificaron a miles de civiles como "combatientes abatidos". <strong>Si un analista utiliza únicamente la fuente del Ministerio de Defensa de la época, el modelo resultante sufrirá un sesgo gubernamental masivo.</strong> Fue gracias a la justicia transicional (JEP) que se aplicó verdadera ingeniería de datos para "limpiar" estos registros, logrando reclasificar estadísticamente a 6.402 víctimas de la categoría militar a la civil, corrigiendo así la distorsión del dataset original.</p>
+
+            <h2>2. Metodología y Tecnologías Sugeridas</h2>
+            <p>Para construir y escalar analíticas similares, se recomienda a los aprendices y científicos de datos implementar un flujo de trabajo basado en Python, dividido en tres capas fundamentales:</p>
+            <ul class="list-disc">
+                <li><strong>Procesamiento y Limpieza de Datos (ETL):</strong> Uso de <code>Pandas</code> y <code>NumPy</code>. Estas librerías son indispensables para cargar bases de datos gubernamentales masivas (Excel/CSV), limpiar valores nulos, tratar <em>outliers</em> y unificar formatos de fechas, permitiendo así cruzar eventos violentos con periodos presidenciales o geolocalizaciones específicas.</li>
+                <li><strong>Visualización y Análisis Exploratorio (EDA):</strong> Empleo de <code>Matplotlib</code> y <code>Seaborn</code> en entornos como Jupyter Notebooks para graficar rápidamente las "crestas" y "valles". Para visualizaciones interactivas y exportables, <code>Plotly</code> es el estándar en la industria.</li>
+                <li><strong>Despliegue de Dashboards Interactivos (Front-end):</strong> Herramientas como <code>Streamlit</code> o <code>Dash</code> (de Plotly) son idóneas. Permiten construir interfaces web interactivas utilizando exclusivamente Python. <em>(Nota: El dashboard actual está desarrollado en HTML puro, empleando Tailwind CSS para la estructura visual y Chart.js para el motor gráfico, demostrando cómo la ciencia de datos puede integrarse ágilmente con el desarrollo web tradicional).</em></li>
+            </ul>
+
+            <h2>3. Fuentes de Datos Oficiales y Veracidad Científica</h2>
+            <p>Para garantizar un rigor académico y evitar cualquier sesgo analítico, <strong>es mandatorio evitar el uso de fuentes periodísticas no estructuradas</strong> y centrarse en bases de datos consolidadas, auditadas y publicadas por entes oficiales y la justicia transicional de Colombia. Las fuentes primarias utilizadas y sugeridas son:</p>
+            <ul class="list-disc">
+                <li><a href="https://centrodememoriahistorica.gov.co/observatorio/" target="_blank" rel="noopener noreferrer">Observatorio de Memoria y Conflicto (OMC) del CNMH</a>: La fuente más robusta. Su portal de datos abiertos provee los micro-datos (fila por fila) de masacres, asesinatos selectivos y acciones bélicas. Proporciona la tipificación exacta para diferenciar entre víctimas civiles y combatientes.</li>
+                <li><a href="https://www.jep.gov.co/Paginas/Inicio.aspx" target="_blank" rel="noopener noreferrer">Sistema de Información de la JEP (GRAI)</a>: El Grupo de Análisis de Información publica informes estadísticos (ej. Auto 033) con el detalle metodológico de la "limpieza de datos" histórica. Crucial para entender y mitigar el impacto de los falsos positivos en los modelos.</li>
+                <li><a href="https://www.unidadvictimas.gov.co/es/registro-unico-de-victimas-ruv/" target="_blank" rel="noopener noreferrer">Registro Único de Víctimas (RUV)</a>: Contiene el registro oficial del Estado. Sus datos abiertos permiten analizar el conflicto a un nivel granular (municipal y departamental) y cruzarlo con variables demográficas como género, etnia y edad.</li>
+                <li><a href="https://www.datos.gov.co/" target="_blank" rel="noopener noreferrer">Datos Abiertos de Colombia (datos.gov.co)</a>: Repositorio nacional donde se pueden extraer datasets crudos de diversas entidades (incluyendo MinDefensa o Policía Nacional). Es supremamente útil para aplicar validación cruzada y contrastar versiones de distintas instituciones.</li>
+            </ul>
+
+            <h2>4. Retos Prácticos de Analítica para el Aprendizaje</h2>
+            <p>Con el fin de mantener el rigor científico y profundizar en la manipulación de datos, se proponen tres retos progresivos:</p>
+            <ol class="list-decimal">
+                <li><strong>Reto A - Análisis Geoespacial (Nivel Intermedio):</strong> Descargar el dataset de desplazamiento forzado y tierras restituidas. Utilizando <code>GeoPandas</code> y <code>Folium</code>, el objetivo es crear mapas de calor interactivos para responder a la pregunta de negocio: <em>"¿Coinciden geográficamente las zonas con mayor expulsión de campesinos en la década de los 90 con las zonas donde el Estado ha logrado mayor restitución en la actualidad?"</em></li>
+                <li><strong>Reto B - Detección de Sesgos (Nivel Avanzado):</strong> Trabajar con un dataset "sucio" (simulando los registros de 2002-2008). Mediante ingeniería de características (<em>Feature Engineering</em>), cruzar el dataset con variables externas (ubicación de brigadas, reportes de hostilidades) y aplicar algoritmos de clasificación o reglas booleanas para "etiquetar" anomalías estadísticas, replicando metodológicamente la labor de la JEP.</li>
+                <li><strong>Reto C - Procesamiento de Lenguaje Natural (NLP):</strong> Extraer el texto completo del Acuerdo de Paz de 2016 en formato PDF. Utilizando librerías como <code>NLTK</code> o <code>SpaCy</code>, limpiar el texto (eliminando <em>stopwords</em>), encontrar frecuencias de palabras, extraer entidades nombradas y generar nubes de palabras. El propósito es consolidar el entendimiento de que, en ciencia de datos, <strong>los textos también son datos medibles y estructurables.</strong></li>
+            </ol>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-8 text-center text-sm text-slate-400 mt-12 space-y-2">
+        <p class="font-semibold text-slate-300">Ejercicio sobre visualización de datos en series de tiempo para el curso de analítica de datos</p>
+        <p>Facilitador Tecnoacademia Itagüí: <strong class="text-white">David Murcia</strong> (<a href="mailto:davidmurcia001@gmail.com" class="text-indigo-400 hover:text-indigo-300 transition-colors">davidmurcia001@gmail.com</a>)</p>
+        <p>Semillero de investigación <span class="font-semibold text-white">SITAI</span></p>
+        <p>Centro Tecnológico del Mobiliario SENA - Complejo Sur</p>
+        <div class="mt-6 pt-4 border-t border-slate-800/80 inline-block w-full max-w-2xl mx-auto">
+            <p class="text-xs text-slate-500">© 2026 - Diseñado con enfoque en rigurosidad estadística y veracidad histórica.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
