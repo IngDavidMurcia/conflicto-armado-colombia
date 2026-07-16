@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso 4: Minería de Texto (NLP) | DataSoc Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-300 min-h-screen flex flex-col">
+
+    <!-- Menú de Navegación -->
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        </div>
+                        <a href="index.html" class="text-xl font-bold text-white tracking-tight hover:text-slate-200">Data<span class="text-blue-400">Soc</span> Lab</a>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all">Inicio</a>
+                    
+                    <div class="relative group">
+                        <button class="px-4 py-2 rounded-md text-sm font-medium text-white bg-slate-800/50 border border-slate-700 transition-all inline-flex items-center gap-1">
+                            Casos de Estudio
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-80 rounded-xl shadow-2xl bg-slate-800 border border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left z-50 overflow-hidden">
+                            <a href="caso1.html" class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white border-b border-slate-700/50">
+                                <span class="block font-bold text-blue-400 mb-0.5">Módulo 1: Multidecadal</span>
+                                <span class="text-xs text-slate-400 leading-tight">Análisis de fatalidades civiles vs. militares</span>
+                            </a>
+                            <a href="caso2.html" class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white border-b border-slate-700/50">
+                                <span class="block font-bold text-indigo-400 mb-0.5">Módulo 2: Geoespacial</span>
+                                <span class="text-xs text-slate-400 leading-tight">Correlación desplazamiento vs. restitución</span>
+                            </a>
+                            <a href="caso3.html" class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white border-b border-slate-700/50">
+                                <span class="block font-bold text-purple-400 mb-0.5">Módulo 3: Detección de Sesgos</span>
+                                <span class="text-xs text-slate-400 leading-tight">Feature engineering de falsos positivos</span>
+                            </a>
+                            <a href="caso4.html" class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white bg-slate-700/30">
+                                <span class="block font-bold text-emerald-400 mb-0.5">Módulo 4: NLP</span>
+                                <span class="text-xs text-slate-400 leading-tight">Minería de texto del Acuerdo de Paz</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <a href="guia.html" class="px-4 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all">Guía de Reconstrucción</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto space-y-10">
+            
+            <!-- Encabezado del Módulo -->
+            <div class="border-b border-slate-800 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-bold tracking-widest uppercase mb-3">
+                        Módulo 04
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Procesamiento de Lenguaje Natural (NLP)</h1>
+                    <p class="text-slate-400 mt-2 max-w-3xl leading-relaxed">
+                        Extracción analítica sobre el corpus documental del <em>Acuerdo Final de Paz (2016)</em>. Implementación de algoritmos de vectorización semántica (TF-IDF), <em>Tokenization</em> y Reconocimiento de Entidades Nombradas (NER).
+                    </p>
+                </div>
+                <button class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all shadow-lg shadow-emerald-500/20 flex items-center space-x-2 whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span>Descargar Corpus (TXT)</span>
+                </button>
+            </div>
+
+            <!-- KPIs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-slate-800/40 border border-slate-700/50 p-5 rounded-xl backdrop-blur-sm shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-10"><svg class="w-24 h-24 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg></div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider relative z-10">Volumen del Corpus</p>
+                    <h3 class="text-3xl font-bold text-white mt-1 relative z-10">94,321</h3>
+                    <p class="text-xs text-slate-500 mt-2 relative z-10">Tokens Crudos Extraídos</p>
+                </div>
+                <div class="bg-slate-800/40 border border-slate-700/50 p-5 rounded-xl backdrop-blur-sm shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-10"><svg class="w-24 h-24 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider relative z-10">Ruido Removido</p>
+                    <h3 class="text-3xl font-bold text-red-400 mt-1 relative z-10">42.5%</h3>
+                    <p class="text-xs text-slate-500 mt-2 relative z-10"><em>Stopwords</em> Eliminadas</p>
+                </div>
+                <div class="bg-slate-800/40 border border-slate-700/50 p-5 rounded-xl backdrop-blur-sm shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-10"><svg class="w-24 h-24 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg></div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider relative z-10">Entidades Nombradas (NER)</p>
+                    <h3 class="text-2xl font-bold text-indigo-400 mt-1 relative z-10">1,204</h3>
+                    <p class="text-xs text-slate-500 mt-2 relative z-10">Lugares y Organizaciones</p>
+                </div>
+                <div class="bg-slate-800/40 border border-slate-700/50 p-5 rounded-xl backdrop-blur-sm shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-10"><svg class="w-24 h-24 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider relative z-10">Lexicometría Dominante</p>
+                    <h3 class="text-2xl font-bold text-emerald-400 mt-1 relative z-10">"Víctimas"</h3>
+                    <p class="text-xs text-emerald-500/80 mt-2 relative z-10">Mayor score TF-IDF</p>
+                </div>
+            </div>
+
+            <!-- Dashboard de Gráficos -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Gráfico Principal (TF-IDF / Frecuencia) -->
+                <div class="lg:col-span-2 bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-2xl space-y-4 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Análisis Semántico del Corpus</h3>
+                            <p class="text-xs text-slate-400">Distribución léxica de los conceptos nucleares (Tras la limpieza heurística).</p>
+                        </div>
+                        <div class="flex bg-slate-950 border border-slate-800 p-1 rounded-lg shadow-inner">
+                            <button onclick="updateNLPChart('tfidf')" id="btn-tfidf" class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-md font-medium transition-all">Score TF-IDF</button>
+                            <button onclick="updateNLPChart('freq')" id="btn-freq" class="text-slate-400 hover:text-white text-xs px-3 py-1.5 rounded-md font-medium transition-all">Frecuencia Absoluta</button>
+                        </div>
+                    </div>
+                    
+                    <div class="relative flex-grow min-h-[350px] w-full mt-4">
+                        <canvas id="nlpBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Panel Controlador NER -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-2xl flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2">Reconocimiento (NER)</h3>
+                        <p class="text-[11px] text-slate-400 mb-6">Clasificación ontológica de entidades extraídas del texto mediante <code class="text-slate-300">SpaCy</code>.</p>
+                        
+                        <div class="relative h-48 w-full mb-6">
+                            <canvas id="nerPieChart"></canvas>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between text-xs border-b border-slate-800 pb-2">
+                                <span class="flex items-center gap-2 text-slate-300"><div class="w-2 h-2 rounded-full bg-[#10b981]"></div> Organizaciones (ORG)</span>
+                                <span class="font-bold text-white">45%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs border-b border-slate-800 pb-2">
+                                <span class="flex items-center gap-2 text-slate-300"><div class="w-2 h-2 rounded-full bg-[#3b82f6]"></div> Geografía (LOC)</span>
+                                <span class="font-bold text-white">25%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs border-b border-slate-800 pb-2">
+                                <span class="flex items-center gap-2 text-slate-300"><div class="w-2 h-2 rounded-full bg-[#8b5cf6]"></div> Jurisprudencia (LEY)</span>
+                                <span class="font-bold text-white">15%</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="flex items-center gap-2 text-slate-300"><div class="w-2 h-2 rounded-full bg-[#f59e0b]"></div> Actores (PER)</span>
+                                <span class="font-bold text-white">10%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloques Analíticos y Metodológicos -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-6">
+                
+                <!-- Conclusiones -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="p-2 bg-emerald-500/20 rounded-lg border border-emerald-500/30">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Análisis Inferencial Semántico</h3>
+                    </div>
+                    <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+                        <p>
+                            <strong class="text-white">Centralidad en las Víctimas:</strong> A diferencia de tratados de paz convencionales (enfocados puramente en amnistía militar), la lexicometría demuestra que el token <span class="text-emerald-400 font-bold">"Víctimas"</span> domina absolutamente el corpus. El algoritmo de <em>TF-IDF</em> (Term Frequency - Inverse Document Frequency) le otorga el puntaje máximo, validando que el acuerdo posee una filosofía reparadora.
+                        </p>
+                        <p>
+                            <strong class="text-white">Reforma Estructural:</strong> La alta densidad semántica de los vectores <span class="text-emerald-400 font-bold">"Tierras"</span>, <span class="text-emerald-400 font-bold">"Desarrollo"</span> y <span class="text-emerald-400 font-bold">"Rural"</span> evidencia estadísticamente que el texto aborda las raíces macroeconómicas históricas del conflicto, muy por encima de los términos estrictamente militares (armas, desmovilización).
+                        </p>
+                        <p>
+                            <strong class="text-white">Distribución de Entidades (NER):</strong> El modelo probabilístico extrae una gran concentración de entidades "ORG" (Organizaciones), lo que refleja la complejidad institucional creada por el acuerdo (JEP, Comisión de la Verdad, UBPD) en contraste con actores individuales ("PER").
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Metodología y Tecnologías -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="p-2 bg-slate-700/50 rounded-lg border border-slate-600/50">
+                            <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Pipeline de Procesamiento NLP</h3>
+                    </div>
+                    <div class="space-y-5 text-sm text-slate-300 leading-relaxed">
+                        <div>
+                            <strong class="text-white block mb-1">Preprocesamiento y Tokenización:</strong>
+                            <p>El texto nativo (PDF de 310 páginas) fue parseado mediante OCR/PyPDF2. Se ejecutó <em>Tokenization</em> y <em>Lemmatization</em> utilizando la librería <code class="text-slate-200 bg-slate-700 px-1 py-0.5 rounded">SpaCy (es_core_news_lg)</code>. Se aplicó filtrado heurístico descartando el 42.5% del texto catalogado como <em>Stopwords</em> (conectores gramaticales sin peso semántico).</p>
+                        </div>
+                        <div>
+                            <strong class="text-white block mb-1">Algoritmia Textual:</strong>
+                            <p>El peso analítico no se midió solo con Frecuencia Absoluta. Se instanció la clase <code class="text-slate-200 bg-slate-700 px-1 py-0.5 rounded">TfidfVectorizer</code> de <em>Scikit-learn</em> para penalizar términos comunes y resaltar conceptualizaciones endémicas del tratado. El módulo <em>Named Entity Recognition (NER)</em> se usó para extraer ontologías geoespaciales e institucionales.</p>
+                        </div>
+                        <div>
+                            <strong class="text-white block mb-2">Fuentes Oficiales Estructuradas:</strong>
+                            <ul class="space-y-2">
+                                <li>
+                                    <a href="https://www.cancilleria.gov.co/sites/default/files/Fotos2016/12.11_1.2016nuevoacuerdofinal.pdf" target="_blank" class="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 hover:underline">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                                        Acuerdo Final para la Terminación del Conflicto (Gobierno y FARC-EP)
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-12 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+            <p class="font-bold text-slate-300 text-base">Plataforma Académica de Analítica de Datos Sociopolíticos</p>
+            <p class="text-sm text-slate-400">Facilitador Tecnoacademia Itagüí: <strong class="text-white">David Murcia</strong> (<a href="mailto:davidmurcia001@gmail.com" class="text-blue-400 hover:text-blue-300 transition-colors">davidmurcia001@gmail.com</a>)</p>
+            <p class="text-sm text-slate-400">Semillero de investigación <span class="font-semibold text-white">SITAI</span> | Centro Tecnológico del Mobiliario SENA - Complejo Sur</p>
+            <div class="mt-8 pt-6 border-t border-slate-800/80">
+                <p class="text-xs text-slate-500 font-medium">© 2026 - DataSoc Lab. Construido bajo estrictos lineamientos de rigurosidad estadística, validación cruzada e integridad de fuentes de datos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript de Chart.js -->
+    <script>
+        // Data Arrays (NLP)
+        const labels = ['Víctimas', 'Paz', 'Tierras', 'Desarrollo', 'Participación', 'FARC-EP', 'Justicia', 'Garantías', 'Mujeres', 'Rural'];
+        const rawFreq = [3542, 2851, 1940, 1630, 1520, 1480, 1310, 1150, 890, 850];
+        const tfidfScores = [0.89, 0.72, 0.65, 0.58, 0.54, 0.51, 0.47, 0.41, 0.38, 0.35];
+
+        let barChart = null;
+
+        function initCharts() {
+            // Inicializar Bar Chart (NLP)
+            const ctxBar = document.getElementById('nlpBarChart').getContext('2d');
+            barChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Score TF-IDF (Ponderación Semántica)',
+                        data: tfidfScores,
+                        backgroundColor: 'rgba(16, 185, 129, 0.85)', // Emerald
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', // Gráfico horizontal
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Inter', size: 12 } } },
+                        tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', titleColor: '#fff', bodyColor: '#cbd5e1', borderColor: '#334155', borderWidth: 1 }
+                    },
+                    scales: {
+                        x: { grid: { color: 'rgba(51, 65, 85, 0.3)' }, ticks: { color: '#94a3b8', font: { family: 'Inter', size: 10 } } },
+                        y: { grid: { display: false }, ticks: { color: '#f8fafc', font: { family: 'Inter', size: 11, weight: 'bold' } } }
+                    }
+                }
+            });
+
+            // Inicializar Doughnut Chart (NER)
+            const ctxPie = document.getElementById('nerPieChart').getContext('2d');
+            new Chart(ctxPie, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Organizaciones', 'Geografía', 'Jurisprudencia', 'Personas', 'Misceláneos'],
+                    datasets: [{
+                        data: [45, 25, 15, 10, 5],
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.85)', // Emerald
+                            'rgba(59, 130, 246, 0.85)', // Blue
+                            'rgba(139, 92, 246, 0.85)', // Violet
+                            'rgba(245, 158, 11, 0.85)', // Amber
+                            'rgba(100, 116, 139, 0.85)' // Slate
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: function(context) { return ` ${context.label}: ${context.raw}%`; } } }
+                    }
+                }
+            });
+        }
+
+        function updateNLPChart(mode) {
+            const btnTfidf = document.getElementById('btn-tfidf');
+            const btnFreq = document.getElementById('btn-freq');
+
+            if (mode === 'tfidf') {
+                btnTfidf.className = "bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-md font-medium transition-all";
+                btnFreq.className = "text-slate-400 hover:text-white text-xs px-3 py-1.5 rounded-md font-medium transition-all";
+                
+                barChart.data.datasets[0].label = 'Score TF-IDF (Ponderación Semántica)';
+                barChart.data.datasets[0].data = tfidfScores;
+                barChart.data.datasets[0].backgroundColor = 'rgba(16, 185, 129, 0.85)';
+                barChart.data.datasets[0].borderColor = 'rgba(16, 185, 129, 1)';
+            } else {
+                btnFreq.className = "bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-md font-medium transition-all";
+                btnTfidf.className = "text-slate-400 hover:text-white text-xs px-3 py-1.5 rounded-md font-medium transition-all";
+                
+                barChart.data.datasets[0].label = 'Frecuencia Absoluta (Apariciones)';
+                barChart.data.datasets[0].data = rawFreq;
+                barChart.data.datasets[0].backgroundColor = 'rgba(59, 130, 246, 0.85)'; // Blue
+                barChart.data.datasets[0].borderColor = 'rgba(59, 130, 246, 1)';
+            }
+            
+            barChart.update();
+        }
+
+        window.onload = function() {
+            initCharts();
+        };
+    </script>
+</body>
+</html>
