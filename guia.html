@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Reconstrucción (Pipeline) | DataSoc Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        /* Custom Scrollbar para los bloques de código */
+        pre::-webkit-scrollbar { height: 8px; }
+        pre::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 4px; }
+        pre::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 1); border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-300 min-h-screen flex flex-col">
+
+    <!-- Menú de Navegación -->
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        </div>
+                        <a href="index.html" class="text-xl font-bold text-white tracking-tight hover:text-slate-200">Data<span class="text-blue-400">Soc</span> Lab</a>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all">Inicio</a>
+                    
+                    <div class="relative group">
+                        <button class="px-4 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-all inline-flex items-center gap-1">
+                            Casos de Estudio
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-80 rounded-xl shadow-2xl bg-slate-800 border border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left z-50 overflow-hidden">
+                            <a href="caso1.html" class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white border-b border-slate-700/50">
+                                <span class="block font-bold text-blue-400 mb-0.5">Módulo 1: Multidecadal</span>
+                                <span class="text-xs text-slate-400 leading-tight">Análisis de fatalidades civiles vs. militares</span>
+                            </a>
+                            <a href="caso2.html" class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white border-b border-slate-700/50">
+                                <span class="block font-bold text-indigo-400 mb-0.5">Módulo 2: Geoespacial</span>
+                                <span class="text-xs text-slate-400 leading-tight">Correlación desplazamiento vs. restitución</span>
+                            </a>
+                            <a href="caso3.html" class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white border-b border-slate-700/50">
+                                <span class="block font-bold text-purple-400 mb-0.5">Módulo 3: Detección de Sesgos</span>
+                                <span class="text-xs text-slate-400 leading-tight">Feature engineering de falsos positivos</span>
+                            </a>
+                            <a href="caso4.html" class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white">
+                                <span class="block font-bold text-emerald-400 mb-0.5">Módulo 4: NLP</span>
+                                <span class="text-xs text-slate-400 leading-tight">Minería de texto del Acuerdo de Paz</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <a href="guia.html" class="px-4 py-2 rounded-md text-sm font-medium text-white bg-slate-800/50 border border-slate-700 transition-all">Guía de Reconstrucción</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto space-y-12">
+            
+            <!-- Encabezado -->
+            <div class="border-b border-slate-800 pb-8 text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold tracking-widest uppercase mb-4">
+                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    Pipeline Documentado
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight">Arquitectura y Data Pipeline</h1>
+                <p class="text-slate-400 mt-4 max-w-3xl mx-auto text-lg">
+                    Guía heurística para la replicabilidad académica del proyecto. Detalle del proceso integral: Extracción (ETL), Ingeniería de Atributos, Modelado Estadístico y Renderizado.
+                </p>
+            </div>
+
+            <!-- Flujo de Trabajo (Timeline) -->
+            <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-700 before:to-transparent">
+
+                <!-- Step 1: Extracción (ETL) -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-blue-500 text-white shadow shadow-blue-500/50 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <span class="font-bold text-sm">1</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl group-hover:border-blue-500/50 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-blue-400 font-mono text-xs font-bold tracking-widest uppercase">Fase 1</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Extracción y Carga (ETL)</h3>
+                        <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                            Interconexión con repositorios gubernamentales estáticos (CSVs masivos) y APIs REST de datos abiertos (Socrata). Este paso define la obtención de los datos crudos antes de cualquier transformación.
+                        </p>
+                        <div class="bg-slate-950 rounded-lg border border-slate-800 p-4 overflow-x-auto">
+<pre class="text-xs font-mono text-slate-300 leading-normal"><code><span class="text-pink-400">import</span> pandas <span class="text-pink-400">as</span> pd
+<span class="text-pink-400">import</span> requests
+
+<span class="text-slate-500"># Carga del repositorio del CNMH y Socrata API (Datos Gov)</span>
+url_api = <span class="text-green-400">"https://www.datos.gov.co/resource/xxxx-xxxx.json"</span>
+df_crudo = pd.read_csv(<span class="text-green-400">'datasets/cnmh_historico_raw.csv'</span>)
+api_data = requests.get(url_api).json()
+
+<span class="text-slate-500"># Concatenación vertical de estructuras asimétricas</span>
+df_master = pd.concat([df_crudo, pd.DataFrame(api_data)], axis=<span class="text-orange-400">0</span>)</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Data Wrangling -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-indigo-500 text-white shadow shadow-indigo-500/50 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <span class="font-bold text-sm">2</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl group-hover:border-indigo-500/50 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-indigo-400 font-mono text-xs font-bold tracking-widest uppercase">Fase 2</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Data Wrangling e Imputación</h3>
+                        <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                            Normalización de la base de datos (Data Cleansing). Los campos nulos (`NaN`) se imputan mediante medias móviles o modas probabilísticas. Se estandarizan formatos de fechas y tipos categóricos.
+                        </p>
+                        <div class="bg-slate-950 rounded-lg border border-slate-800 p-4 overflow-x-auto">
+<pre class="text-xs font-mono text-slate-300 leading-normal"><code><span class="text-slate-500"># Parseo estricto de columnas DateTime</span>
+df_master[<span class="text-green-400">'fecha_hecho'</span>] = pd.to_datetime(
+    df_master[<span class="text-green-400">'fecha_hecho'</span>], errors=<span class="text-green-400">'coerce'</span>
+)
+
+<span class="text-slate-500"># Imputación estadística de valores faltantes (Feature Engineering)</span>
+modal_location = df_master[<span class="text-green-400">'municipio_codigo'</span>].mode()[<span class="text-orange-400">0</span>]
+df_master[<span class="text-green-400">'municipio_codigo'</span>].fillna(modal_location, inplace=<span class="text-pink-400">True</span>)
+
+<span class="text-slate-500"># Conversión a variables Dummies (One-Hot Encoding)</span>
+df_clean = pd.get_dummies(df_master, columns=[<span class="text-green-400">'tipo_victima'</span>])</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Modelado Matemático (Sesgos y Geoespacial) -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-purple-500 text-white shadow shadow-purple-500/50 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <span class="font-bold text-sm">3</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl group-hover:border-purple-500/50 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-purple-400 font-mono text-xs font-bold tracking-widest uppercase">Fase 3</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Modelado Heurístico Avanzado</h3>
+                        <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                            Aplicación de algoritmos no supervisados (Isolation Forests) para aislar "Falsos Positivos", y cálculos de correlación espacial de Moran para el módulo cartográfico.
+                        </p>
+                        <div class="bg-slate-950 rounded-lg border border-slate-800 p-4 overflow-x-auto">
+<pre class="text-xs font-mono text-slate-300 leading-normal"><code><span class="text-pink-400">from</span> sklearn.ensemble <span class="text-pink-400">import</span> IsolationForest
+<span class="text-pink-400">import</span> libpysal <span class="text-pink-400">as</span> lps
+
+<span class="text-slate-500"># Detección de Bias institucional (Caso 3)</span>
+clf = IsolationForest(contamination=<span class="text-orange-400">0.05</span>, random_state=<span class="text-orange-400">42</span>)
+df_clean[<span class="text-green-400">'outlier_score'</span>] = clf.fit_predict(df_clean[[<span class="text-green-400">'bajas_reportadas'</span>]])
+
+<span class="text-slate-500"># Correlación Espacial GeoPandas (Caso 2)</span>
+wq = lps.weights.Queen.from_dataframe(gdf_municipios)
+moran = lps.explore.esda.Moran(gdf_municipios[<span class="text-green-400">'tasa_desplazamiento'</span>], wq)
+<span class="text-cyan-400">print</span>(<span class="text-green-400">f"Índice de Moran: {moran.I}"</span>)</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Minería de Texto (NLP) -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-emerald-500 text-white shadow shadow-emerald-500/50 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <span class="font-bold text-sm">4</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl group-hover:border-emerald-500/50 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-emerald-400 font-mono text-xs font-bold tracking-widest uppercase">Fase 4</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Procesamiento (NLP)</h3>
+                        <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                            Vectorización del Acuerdo de Paz. Uso de la librería SpaCy para la Lematización, eliminación de Stopwords y ejecución del modelo NER (Reconocimiento de Entidades Nombradas).
+                        </p>
+                        <div class="bg-slate-950 rounded-lg border border-slate-800 p-4 overflow-x-auto">
+<pre class="text-xs font-mono text-slate-300 leading-normal"><code><span class="text-pink-400">import</span> spacy
+<span class="text-pink-400">from</span> sklearn.feature_extraction.text <span class="text-pink-400">import</span> TfidfVectorizer
+
+<span class="text-slate-500"># Cargar modelo lingüístico es_core_news_lg</span>
+nlp = spacy.load(<span class="text-green-400">"es_core_news_lg"</span>)
+doc = nlp(texto_acuerdo)
+
+<span class="text-slate-500"># Extracción heurística (Tokenization & NER)</span>
+entidades = [(ent.text, ent.label_) <span class="text-pink-400">for</span> ent <span class="text-pink-400">in</span> doc.ents]
+tokens_validos = [t.lemma_ <span class="text-pink-400">for</span> t <span class="text-pink-400">in</span> doc <span class="text-pink-400">if not</span> t.is_stop <span class="text-pink-400">and</span> t.is_alpha]
+
+<span class="text-slate-500"># Scoring Matemático (TF-IDF)</span>
+vectorizer = TfidfVectorizer()
+tfidf_matrix = vectorizer.fit_transform([<span class="text-green-400">" "</span>.join(tokens_validos)])</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Frontend -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-cyan-500 text-white shadow shadow-cyan-500/50 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <span class="font-bold text-sm">5</span>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl group-hover:border-cyan-500/50 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-cyan-400 font-mono text-xs font-bold tracking-widest uppercase">Fase 5</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Arquitectura Frontend (Despliegue)</h3>
+                        <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                            Los <em>dataframes</em> procesados y vectorizados se exportan a objetos JSON integrados en Vanilla JavaScript. La visualización interactiva corre a cargo de <code class="text-cyan-300">Chart.js</code> y <code class="text-cyan-300">Leaflet</code>.
+                        </p>
+                        <div class="bg-slate-950 rounded-lg border border-slate-800 p-4 overflow-x-auto">
+<pre class="text-xs font-mono text-slate-300 leading-normal"><code><span class="text-slate-500">&lt;!-- Integración en el Dashboard HTML --&gt;</span>
+<span class="text-blue-400">&lt;script&gt;</span>
+  <span class="text-pink-400">const</span> ctx = document.getElementById(<span class="text-green-400">'chart'</span>).getContext(<span class="text-green-400">'2d'</span>);
+  <span class="text-pink-400">new</span> <span class="text-yellow-300">Chart</span>(ctx, {
+      type: <span class="text-green-400">'line'</span>,
+      data: {
+          labels: array_periodos_json,
+          datasets: [{ data: array_falsos_positivos_json }]
+      },
+      options: { responsive: <span class="text-orange-400">true</span>, maintainAspectRatio: <span class="text-orange-400">false</span> }
+  });
+<span class="text-blue-400">&lt;/script&gt;</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-12 text-center mt-auto">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+            <p class="font-bold text-slate-300 text-base">Plataforma Académica de Analítica de Datos Sociopolíticos</p>
+            <p class="text-sm text-slate-400">Facilitador Tecnoacademia Itagüí: <strong class="text-white">David Murcia</strong> (<a href="mailto:davidmurcia001@gmail.com" class="text-blue-400 hover:text-blue-300 transition-colors">davidmurcia001@gmail.com</a>)</p>
+            <p class="text-sm text-slate-400">Semillero de investigación <span class="font-semibold text-white">SITAI</span> | Centro Tecnológico del Mobiliario SENA - Complejo Sur</p>
+            <div class="mt-8 pt-6 border-t border-slate-800/80">
+                <p class="text-xs text-slate-500 font-medium">© 2026 - DataSoc Lab. Construido bajo estrictos lineamientos de rigurosidad estadística, validación cruzada e integridad de fuentes de datos.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
