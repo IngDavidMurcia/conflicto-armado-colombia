@@ -6,6 +6,14 @@ Este repositorio contiene un dashboard analítico e interactivo desarrollado com
 
 El dashboard, implementado en un único archivo HTML (`dashboard_conflicto_colombia.html`), visualiza datos históricos del conflicto, contrastando hitos importantes con las cifras de muertes y diferenciando el impacto entre la población civil y la fuerza militar. Utiliza Tailwind CSS para el diseño visual y Chart.js para los gráficos interactivos.
 
+## Contexto del Desarrollo
+
+Este proyecto fue desarrollado bajo el siguiente marco académico e investigativo:
+- **Propósito:** Ejercicio sobre visualización de datos en series de tiempo para el curso de analítica de datos.
+- **Facilitador:** David Murcia (Tecnoacademia Itagüí) - [davidmurcia001@gmail.com](mailto:davidmurcia001@gmail.com).
+- **Investigación:** Semillero de investigación SITAI.
+- **Institución:** Centro Tecnológico del Mobiliario SENA - Complejo Sur.
+
 ## Funcionalidades del Dashboard
 
 - **Métricas Clave:** Visualización inmediata del total estimado de víctimas, proporción civil afectada, picos históricos y descensos en las fatalidades.
